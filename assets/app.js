@@ -237,14 +237,16 @@ document.querySelectorAll(".h2").forEach(h => {
 (() => {
   const els = document.querySelectorAll(".figures strong");
   if (!("IntersectionObserver" in window) || reduceMotion) return;
-  els.forEach(el => { el.dataset.target = el.textContent; el.textContent = "0"; });
+  els.forEach(el => { el.dataset.target = el.textContent; el.textContent = el.textContent.includes(",") ? "0,0" : "0"; });
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     io.unobserve(e.target);
-    const el = e.target, target = +el.dataset.target, t0 = performance.now(), dur = 1300;
+    // gère aussi les décimales à la française (ex. « 5,0 »)
+    const el = e.target, raw = el.dataset.target, dec = raw.includes(",") ? 1 : 0;
+    const target = parseFloat(raw.replace(",", ".")), t0 = performance.now(), dur = 1300;
     const tick = now => {
       const p = Math.min(1, (now - t0) / dur);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(dec).replace(".", ",");
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
