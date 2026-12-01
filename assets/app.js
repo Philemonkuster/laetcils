@@ -21,6 +21,8 @@ const MENU = {
     ["Couleur & décorations", "sur RDV", "Une couleur franche, des paillettes ou quelques motifs."],
   ],
 };
+// Photo de chaque prestation (assets/img/<nom>.webp)
+const PHOTOS = {"Pose cil à cil": "cils-extension", "Cil à cil glamour": "glamour", "Pose volume": "cils-volume", "Remplissage": "cils-pose", "Rehaussement de cils": "regard", "Dépose": "cils-naturels", "Pose d'ongles": "pose-ongles", "Remplissage ongles": "prothesiste", "French": "french", "Couleur & décorations": "ongles-rouges"};
 const ICONS = {
   cils: '<path d="M3 13c3-4 6-6 9-6s6 2 9 6"/><path d="M5 11 3.5 8.5M8 9 7 6M12 8V5M16 9l1-3M19 11l1.5-2.5"/>',
   ongles: '<path d="M8 21V9a4 4 0 0 1 8 0v12"/><path d="M8 13h8"/>',
@@ -48,7 +50,7 @@ function renderMenu() {
   list.innerHTML = items.map(([name, tag, desc, cat], i) => {
     return `
     <li style="--i:${i}">
-      <span class="pz-ph pz-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[cat] || ""}</svg></span>
+      ${PHOTOS[name] ? `<button type="button" class="pz-ph" data-full="assets/img/${PHOTOS[name]}.webp" aria-label="Voir la photo : ${esc(name)}"><img src="assets/img/${PHOTOS[name]}.webp" alt="" width="300" height="300" loading="lazy" decoding="async"></button>` : `<span class="pz-ph pz-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[cat] || ""}</svg></span>`}
       <div class="pz-body">
         <div class="row row-1">
           <h4>${highlight(name, q)}</h4>
